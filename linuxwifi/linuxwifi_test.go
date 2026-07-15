@@ -5,7 +5,7 @@ import (
 	"os"
 	"testing"
 
-	"github.com/edaniels/golog"
+	"go.viam.com/rdk/logging"
 	"go.viam.com/test"
 )
 
@@ -20,7 +20,7 @@ func createWirelessInfoFile(t *testing.T) *os.File {
 }
 
 func TestNewSensor(t *testing.T) {
-	logger := golog.NewLogger("testlog")
+	logger := logging.NewTestLogger(t)
 
 	file := createWirelessInfoFile(t)
 
@@ -33,7 +33,7 @@ func TestNewSensor(t *testing.T) {
 
 func TestReadings(t *testing.T) {
 	ctx := context.Background()
-	logger := golog.NewLogger("testlog")
+	logger := logging.NewTestLogger(t)
 
 	file := createWirelessInfoFile(t)
 	_, err := file.WriteString(
